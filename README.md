@@ -48,18 +48,32 @@ const SITE = {
 - 子页由 `assets/lang.js` 按 `<html data-zh="…" data-en="…">` 路由，`?from=geo` 读取后清理地址栏。首页逻辑仍内联在 `<head>` 顶部，避免英文页闪中文。
 - 修改文案、样式、脚本时中英文对应页面同步改；英文页少量栏距、导航字号用 `html[lang="en"]` 覆盖。
 
-## 部署到 .top 域名（发布前阻塞项）
+## 已部署位置：GitHub Pages
 
-当前阻塞（补齐后才能公开上线）：
+- 仓库：`https://github.com/jianghg01/lumina-browser`（公开，仅存放官网静态文件与 README）。
+- Pages 源：`main` 分支根目录；根目录 `.nojekyll` 关闭 Jekyll；最近一次 Pages 构建已成功。
+- 自定义域名：`lumina-browser.top`（仓库 `CNAME` 文件 + Pages 设置）；HTTPS 证书在 DNS 解析生效后由 GitHub 自动签发，签发后开启 Enforce HTTPS。
+- 仓库 Pages 地址会 301 跳转到自定义域名，因此必须完成下面的 DNS 配置才能访问。
 
-1. `lumina-browser.top` 的 DNS 尚未解析（A / CNAME 记录未生效），需在域名注册商处添加托管平台要求的记录（GitHub Pages：`CNAME` 记录指向 `<账号>.github.io`，并在仓库 Settings → Pages 填 `lumina-browser.top`、开启 Enforce HTTPS）。
-2. 反馈邮箱已配置为 `jianghg01@gmail.com`；`SITE.github`、`SITE.download` 仍为空：需确定是否新建公开仓库并上传 1.0.0 安装包与 SHA256（上线版本号即为 1.0.0，不是旧包冒充）。
-3. 首页联系区、页脚按钮当前为占位提示；文档中“GitHub Releases 获取 1.0.0 压缩包”在仓库与 Release 上线前不成立，上线时一并确认。
+### 必须配置的 DNS 记录（当前域名尚未解析）
 
-托管任选其一：
+在域名注册商 / DNS 服务商处添加：
 
-- **GitHub Pages（推荐）**：把 `index.html`、`en/`、`assets/`、`about.html`、`privacy.html`、`docs.html`、`en/about.html`、`en/privacy.html`、`en/docs.html`、`robots.txt`、`sitemap.xml`、`llms.txt`、IndexNow 密钥文件、`CNAME` 放进仓库，Settings → Pages 选择目录并绑定自定义域名。
-- **Cloudflare Pages / 其他静态托管**：上传上述文件，自定义域名绑定 `lumina-browser.top`。
+| 主机记录 | 类型 | 记录值 |
+| --- | --- | --- |
+| `@` | A | `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`（四条） |
+| `@` | AAAA | `2606:50c0:8000::153`、`2606:50c0:8001::153`、`2606:50c0:8002::153`、`2606:50c0:8003::153`（四条，可选） |
+| `www` | CNAME | `jianghg01.github.io` |
+
+- 删除 `@` 或 `www` 上冲突的 A / AAAA / CNAME / 显性 URL 转发记录。
+- 解析生效后用 `curl -I https://lumina-browser.top/` 检查 200；GitHub 证书签发通常需要数分钟到数小时，签发后在仓库 Settings → Pages 勾选 Enforce HTTPS（或在 API 设 `https_enforced=true`）。
+- 后续更新站点：本地改完后同步到仓库 `main`（或重新运行部署脚本），Pages 会自动重新构建；改版后运行 `scripts/indexnow.ps1`。
+
+### 发布前剩余项
+
+1. 反馈邮箱已配置为 `jianghg01@gmail.com`。
+2. `SITE.github`、`SITE.download` 与 1.0.0 安装包：上线版本号按 1.0.0 发布；制作 1.0.0 压缩包、上传 Release 并回填 `SITE.github` / `SITE.download` 后，GitHub 与下载按钮才会指向真实仓库与安装包。
+3. `lumina-browser.top` 的 DNS 记录尚未配置，当前站点构建成功但自定义域名无法访问。
 
 ## 发布后：搜索与广告接入规划
 
