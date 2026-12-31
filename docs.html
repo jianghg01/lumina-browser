@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-zh="" data-en="en/docs.html">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使用文档 — Lumina 安装、接入任意 AI Agent 与任务脚本</title>
+<meta name="description" content="Lumina Windows 1.0.0 使用文档：下载校验、启动与接入向导、CLI 与 MCP 配置、任务脚本示例、任务空间与安全边界，以及常见问题排查。">
+<meta name="keywords" content="Lumina 教程,Lumina 使用文档,CLI,MCP,AI Agent 浏览器,任务脚本,安装指南">
+<meta name="theme-color" content="#060a16">
+<link rel="canonical" href="https://lumina-browser.top/docs.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lumina-browser.top/docs.html">
+<link rel="alternate" hreflang="en" href="https://lumina-browser.top/en/docs.html">
+<link rel="alternate" hreflang="x-default" href="https://lumina-browser.top/docs.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="使用文档 — Lumina 安装、接入任意 AI Agent 与任务脚本">
+<meta property="og:description" content="Lumina Windows 1.0.0 使用文档：下载校验、启动与接入向导、CLI 与 MCP 配置、任务脚本示例、任务空间与安全边界，以及常见问题排查。">
+<meta property="og:url" content="https://lumina-browser.top/docs.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://lumina-browser.top/assets/og-cover-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lumina — 给 AI Agent 用的真实 Chromium 浏览器">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用文档 — Lumina 安装、接入任意 AI Agent 与任务脚本">
+<meta name="twitter:description" content="Lumina Windows 1.0.0 使用文档：下载校验、启动与接入向导、CLI 与 MCP 配置、任务脚本示例、任务空间与安全边界，以及常见问题排查。">
+<meta name="twitter:image" content="https://lumina-browser.top/assets/og-cover-zh.png">
+<script src="assets/lang.js"></script>
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="assets/subpage.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Lumina 使用文档",
+      "name": "Lumina 使用文档",
+      "description": "Lumina Windows 1.0.0 使用文档：下载校验、启动与接入向导、CLI 与 MCP 配置、任务脚本示例、任务空间与安全边界，以及常见问题排查。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-31",
+      "url": "https://lumina-browser.top/docs.html",
+      "author": {
+        "@type": "Person",
+        "name": "Lumina 个人开发者"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Lumina 个人开发者"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://lumina-browser.top/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "使用文档",
+          "item": "https://lumina-browser.top/docs.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Lumina 首页"><svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="#0b1428" stroke="#2c4a74" stroke-width="2"/><path d="M20 15.5h6.2v26.8h14.6V48H20z" fill="#f4f8ff"/><circle cx="45.5" cy="20.5" r="5.1" fill="#22d3ee"/></svg><span>Lumina<small>Agent Browser</small></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link nav-hide-m" href="index.html">首页</a>
+    <a class="nav-link nav-hide-m" href="docs.html">使用文档</a>
+    <a class="nav-link nav-hide-m" href="about.html">关于</a>
+    <a class="nav-link nav-hide-m" href="privacy.html">隐私政策</a>
+    <a class="lang-switch" href="en/docs.html?lang=en" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <a class="back" href="index.html">← 返回首页</a>
+    <div class="eyebrow">使用文档 · Windows 1.0.0</div>
+    <h1>Lumina 使用文档</h1>
+    <p class="lead">从下载到让 AI Agent 接手任务，通常只需要几分钟。本文覆盖安装校验、首次启动、接入任意 AI 客户端、CLI 与 MCP 示例、任务脚本写法以及常见问题。</p>
+    <div class="meta">适用于 Windows x64 1.0.0 正式版 · 更新日期：2026-12-31</div>
+
+    <div class="toc">
+      <strong>目录</strong>
+      <ol>
+        <li><a href="#requirements">系统要求</a></li>
+        <li><a href="#install">下载、校验与解压</a></li>
+        <li><a href="#first-run">首次启动与接入向导</a></li>
+        <li><a href="#connect">接入任意 AI Agent</a></li>
+        <li><a href="#cli">CLI 常用命令</a></li>
+        <li><a href="#mcp">MCP 配置</a></li>
+        <li><a href="#script">任务脚本示例</a></li>
+        <li><a href="#spaces">任务空间与安全边界</a></li>
+        <li><a href="#troubleshooting">常见问题排查</a></li>
+        <li><a href="#privacy">数据与隐私</a></li>
+      </ol>
+    </div>
+
+    <h2 id="requirements">1. 系统要求</h2>
+    <ul>
+      <li><strong>操作系统</strong>：Windows 10 / Windows 11 x64。macOS 版正在准备中，尚未开放下载；移动端暂未支持。</li>
+      <li><strong>浏览器内核</strong>：Lumina 基于真实 Chromium 内核，发布包已按 Windows 环境准备好运行所需组件；不需要安装 Google Chrome，也不建议用 Chrome 替代内核。</li>
+      <li><strong>权限</strong>：绿色免安装，解压到有写入权限的目录即可，无需管理员权限。</li>
+      <li><strong>AI 客户端</strong>：任意能执行终端命令或接入标准 MCP 的 Agent 都可以，不绑定具体模型或客户端。</li>
+    </ul>
+
+    <h2 id="install">2. 下载、校验与解压</h2>
+    <ol>
+      <li>从官网<a href="index.html#quickstart">快速开始</a>或 GitHub Releases 获取 <code>Windows x64 1.0.0</code> 压缩包。</li>
+      <li>核对 SHA256，确认下载文件与发布页给出的校验值一致：</li>
+    </ol>
+    <pre><code>Get-FileHash .lumina-browser-v1.0.0-windows-amd64.zip -Algorithm SHA256</code></pre>
+    <ol start="3">
+      <li>解压到不含空格的目录，例如 <code>%LOCALAPPDATA%\Programs\Lumina</code>。</li>
+      <li>把该目录加入 PATH，或在当前 PowerShell 会话中临时加入：</li>
+    </ol>
+    <pre><code>$env:Path += ";$env:LOCALAPPDATA\Programs\Lumina"
+lumina-browser --help</code></pre>
+    <div class="note">提示：也可以不配置 PATH，直接用完整路径运行 <code>lumina-browser.exe</code>；以下文档为了简洁统一写作 <code>lumina-browser</code>。</div>
+
+    <h2 id="first-run">3. 首次启动与接入向导</h2>
+    <p>先在终端做一次环境自检，再运行接入向导：</p>
+    <pre><code># 查看版本与运行环境
+lumina-browser doctor
+
+# 启动 Lumina 浏览器并写入 AI 客户端配置
+lumina-browser setup
+
+# 确认本机桥与扩展已连接
+lumina-browser status</code></pre>
+    <p><code>lumina-browser setup</code> 内置向导会自动探测 Claude Code、Codex、Cursor、Claude Desktop 与 VS Code 并写入对应的 Skill / MCP 配置。其他支持标准 MCP 或能执行命令行参数的客户端，按后文的 CLI 或 MCP 方式手动配置即可。</p>
+    <p>在打开的浏览器窗口中正常登录你要让 Agent 操作的网站，登录一次即可。之后 Agent 创建的任务空间会复用同一 Profile 的登录态，不需要重新登录。</p>
+
+    <h2 id="connect">4. 接入任意 AI Agent</h2>
+    <p>Lumina 不绑定模型，也不绑定客户端。按你的 Agent 能力任选一种入口：</p>
+    <table>
+      <thead><tr><th>入口</th><th>适合的客户端</th><th>接入方式</th></tr></thead>
+      <tbody>
+        <tr><td>CLI</td><td>能执行终端命令的 Agent，如 Claude Code、Codex、Cursor、自研脚本</td><td>直接调用 <code>lumina-browser exec</code> 或 <code>run</code></td></tr>
+        <tr><td>MCP</td><td>支持 Streamable HTTP MCP 的客户端，如 Cursor 及多数桌面 Agent</td><td>运行 <code>lumina-browser mcp-url</code>，把地址填入 MCP 配置</td></tr>
+        <tr><td>任务脚本</td><td>能写 JavaScript 的 Agent 或开发流程</td><td>使用 <code>taskSpace</code> / <code>page</code> 的页面脚本 API</td></tr>
+      </tbody>
+    </table>
+    <p>国内客户端如 Trae（TRAE CN）、通义灵码、Qwen Code、文心快码 Comate、CodeBuddy、CodeGeeX、Qoder、iFlow CLI，以及由豆包、DeepSeek、通义千问、Kimi、智谱 GLM、文心一言、腾讯元宝、讯飞星火、MiniMax 等模型驱动的 Agent，同样按上述方式接入。</p>
+
+    <h2 id="cli">5. CLI 常用命令</h2>
+    <p>先打开一个任务空间并访问页面，再通过快照定位元素并操作：</p>
+    <pre><code># 在 demo 空间中打开页面
+lumina-browser exec open "https://example.com" --space demo
+
+# 读取语义快照（返回可读正文与 @eN 元素引用）
+lumina-browser exec snapshot --space demo
+
+# 点击、输入（PowerShell 中 @eN 引用要加引号）
+lumina-browser exec click '@e3' --space demo
+lumina-browser exec type '@e1' "hello" --space demo
+
+# 截图与关闭空间
+lumina-browser exec screenshot demo.png --space demo
+lumina-browser exec close --space demo</code></pre>
+    <p>常用全局选项：<code>--space</code> 指定任务空间（默认 <code>agent</code>），<code>--timeout</code> 指定单条命令超时秒数，<code>--json</code> 输出完整 JSON。其他常用子命令包括 <code>goto</code>、<code>find</code>、<code>wait-for</code>、<code>wait-load</code>、<code>pdf</code>、<code>cookies</code>、<code>storage</code>、<code>console</code>、<code>network</code>、<code>tabs</code>、<code>handoff</code> 等。</p>
+    <div class="note">PowerShell 会把 <code>@e3</code> 当作数组展开符，所以元素引用必须写成 <code>'@e3'</code>；在 cmd、Git Bash 中可以不加引号。选项写在 <code>--</code> 之前，<code>--</code> 之后的内容按普通文本处理。</div>
+
+    <h2 id="mcp">6. MCP 配置</h2>
+    <p>运行以下命令获取本机 MCP 地址，地址包含访问令牌，不要发给不可信的人：</p>
+    <pre><code>lumina-browser mcp-url
+# 输出示例：http://127.0.0.1:42817/mcp?token=你的令牌</code></pre>
+    <p>在 Cursor 等客户端的 MCP 配置中填入：</p>
+    <pre><code>{
+  "mcpServers": {
+    "lumina-browser": {
+      "url": "http://127.0.0.1:42817/mcp?token=替换为 mcp-url 输出的令牌"
+    }
+  }
+}</code></pre>
+    <p>MCP 提供 60 个工具，覆盖状态查询、打开页面、语义快照、点击输入、截图 PDF、断言、网络与控制台日志、Trace 等；复杂任务优先一次写多步脚本。其余客户端只要支持标准 Streamable HTTP MCP，填入同一地址即可。</p>
+
+    <h2 id="script">7. 任务脚本示例</h2>
+    <p>任务脚本让 Agent 用一段 JavaScript 完成多步操作，默认在独立任务空间中后台执行，不会抢走你正在使用的窗口：</p>
+    <pre><code>const task = await taskSpace("daily-report");
+const page = task.page("p1");
+
+await page.goto("https://example.com");
+await page.click("text=登录");
+
+// 快照会自动识别验证码 / 登录 / 限流
+const snap = await page.snapshot();
+if (snap.risk) {
+  await page.handoff("需要人工登录或验证码");
+}
+
+await page.screenshot({ path: "C:/reports/today.png" });
+await task.close();</code></pre>
+    <p>如果使用 CLI 内置的脚本 helper，也可以直接写 <code>open</code>、<code>snapshot</code>、<code>click</code>、<code>type</code>、<code>waitFor</code>、<code>handoff</code> 等函数，最后 <code>return</code> 的结果会回传给 Agent。</p>
+
+    <h2 id="spaces">8. 任务空间与安全边界</h2>
+    <ul>
+      <li><strong>独立任务空间</strong>：每个任务一个逻辑空间，标签在后台创建，不占用你正在使用的标签页，也不抢窗口焦点；浏览器重启后自动恢复上次未关闭的空间。</li>
+      <li><strong>真实输入</strong>：键鼠事件通过 CDP Input 发送，<code>isTrusted=true</code>；不开放 9222 调试端口，不向页面注入全局变量。</li>
+      <li><strong>风险即停</strong>：自动识别验证码、登录页、限流页，以及支付、删除、发送等高风险动作；命中后暂停并保留现场，你处理完后再让 Agent 继续。</li>
+      <li><strong>凭据保护</strong>：凭据使用 Windows DPAPI 加密；支持只读策略、域名白名单与写入目录白名单。</li>
+      <li><strong>诚实边界</strong>：没有软件能 100% 保证不被封号。Lumina 只消除常见自动化特征，不做内核级指纹伪装，也不提供多账号隔离的“隐身”能力；请遵守目标网站规则，不要批量高频操作。</li>
+    </ul>
+
+    <h2 id="troubleshooting">9. 常见问题排查</h2>
+    <h3>提示找不到 lumina-browser</h3>
+    <p>确认解压目录已加入 PATH，并重新打开终端；或在命令前写完整路径。</p>
+    <h3>浏览器已打开，但提示扩展未连接</h3>
+    <p>先运行 <code>lumina-browser status</code> 查看连接状态，再运行 <code>lumina-browser doctor</code> 做环境自检。不要用 Google Chrome 替换内置 Chromium 内核。</p>
+    <h3>点击元素没有反应或报找不到引用</h3>
+    <p>页面跳转或切换标签后，旧的 <code>@eN</code> 引用会失效，先重新执行 <code>snapshot</code>；PowerShell 中记得给 <code>'@eN'</code> 加引号。</p>
+    <h3>任务执行超时</h3>
+    <p>可适当增大 <code>--timeout</code>（单位秒）；超时后先重新快照确认页面状态，不要盲目重试高风险操作。</p>
+    <h3>遇到验证码或登录页</h3>
+    <p>这是预期行为：Agent 应停下并交给你处理，完成后再恢复，不要反复自动点击重试。</p>
+
+    <h2 id="privacy">10. 数据与隐私</h2>
+    <p>浏览器、任务空间、本机桥与凭据都在你的电脑上运行，页面内容只在本机处理；除非你自己使用的 Agent 把结果发送给外部模型，否则不会离开本机。本站的 Cookie、第三方请求与广告说明见<a href="privacy.html">隐私政策</a>，有问题可通过<a href="index.html#contact">留言与反馈</a>联系。</p>
+  
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用文档</a>
+      <a href="about.html">关于</a>
+      <a href="privacy.html">隐私政策</a>
+      <a href="index.html#contact">留言与反馈</a>
+    </div>
+    <div>Lumina 由个人开发者独立设计、开发与维护。</div>
+    <div class="small">© 2026 Lumina · Windows 1.0.0 已发布，macOS 版准备中</div>
+  </div>
+</footer>
+</body>
+</html>

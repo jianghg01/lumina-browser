@@ -1,0 +1,31 @@
+# Lumina — Agent Browser
+
+> Lumina is a real Chromium browser that external AI agents can operate directly through CLI, MCP (60 tools) or task scripts. Windows x64 1.0.0 is available; macOS is in preparation. Core features are completely free. Independently designed, developed and maintained by one developer.
+
+## Key pages
+
+- Home (Chinese): https://lumina-browser.top/
+- Home (English): https://lumina-browser.top/en/
+- Documentation (Chinese): https://lumina-browser.top/docs.html
+- Documentation (English): https://lumina-browser.top/en/docs.html
+- About (Chinese): https://lumina-browser.top/about.html
+- About (English): https://lumina-browser.top/en/about.html
+- Privacy Policy (Chinese): https://lumina-browser.top/privacy.html
+- Privacy Policy (English): https://lumina-browser.top/en/privacy.html
+
+## What it is
+
+- One installer, two uses: open it yourself for a full Chromium browser; hand it to an AI and it becomes the AI Edition.
+- Works with any AI client that can run terminal commands or connect over standard MCP — Claude Code, Codex, Cursor, Gemini CLI, Windsurf, Cline, Roo Code, OpenClaw, Trae (TRAE CN), Tongyi Lingma, Qwen Code, Comate, CodeBuddy, CodeGeeX, Qoder, iFlow CLI, and agents powered by Doubao, DeepSeek, Qwen, Kimi, Zhipu GLM, ERNIE Bot, Tencent Yuanbao, iFlytek Spark or MiniMax.
+- Real Chromium engine and real user profile; real CDP keyboard and mouse input; no port 9222 debug endpoint and no scripts injected into pages.
+- Isolated task spaces run in the background without stealing your window or tabs.
+- CAPTCHAs, login pages, rate limits and high-risk actions (payment, delete, send) pause automatically and hand control back to you.
+- Local-first: credentials use Windows DPAPI; page data stays on your PC unless your own agent sends it to an external model.
+- No “ban-proof” guarantee and no fingerprint spoofing; follow each site's rules.
+
+## Quick start
+
+1. Download the Windows x64 1.0.0 archive from the official site or GitHub Releases and verify its SHA256.
+2. Extract it and add the folder to PATH.
+3. Run `lumina-browser doctor`, then `lumina-browser setup`; the wizard detects Claude Code, Codex, Cursor, Claude Desktop and VS Code and writes their Skill / MCP config.
+4. Sign in to your sites once in Lumina; your agent can then reuse the same profile and login state through CLI, `mcp-url` or task scripts.

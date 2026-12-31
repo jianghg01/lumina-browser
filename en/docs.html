@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-zh="../docs.html" data-en="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation — Install Lumina and connect any AI agent</title>
+<meta name="description" content="Lumina Windows 1.0.0 guide: download and verify, setup wizard, CLI and MCP configuration, task-script examples, task spaces, safety boundaries and troubleshooting.">
+<meta name="keywords" content="Lumina guide,Lumina docs,CLI,MCP,AI agent browser,task scripts,installation guide">
+<meta name="theme-color" content="#060a16">
+<link rel="canonical" href="https://lumina-browser.top/en/docs.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lumina-browser.top/docs.html">
+<link rel="alternate" hreflang="en" href="https://lumina-browser.top/en/docs.html">
+<link rel="alternate" hreflang="x-default" href="https://lumina-browser.top/docs.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Documentation — Install Lumina and connect any AI agent">
+<meta property="og:description" content="Lumina Windows 1.0.0 guide: download and verify, setup wizard, CLI and MCP configuration, task-script examples, task spaces, safety boundaries and troubleshooting.">
+<meta property="og:url" content="https://lumina-browser.top/en/docs.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://lumina-browser.top/assets/og-cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lumina — A real Chromium browser for AI agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Documentation — Install Lumina and connect any AI agent">
+<meta name="twitter:description" content="Lumina Windows 1.0.0 guide: download and verify, setup wizard, CLI and MCP configuration, task-script examples, task spaces, safety boundaries and troubleshooting.">
+<meta name="twitter:image" content="https://lumina-browser.top/assets/og-cover-en.png">
+<script src="../assets/lang.js"></script>
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../assets/subpage.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Lumina Documentation",
+      "name": "Lumina Documentation",
+      "description": "Lumina Windows 1.0.0 guide: download and verify, setup wizard, CLI and MCP configuration, task-script examples, task spaces, safety boundaries and troubleshooting.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "url": "https://lumina-browser.top/en/docs.html",
+      "author": {
+        "@type": "Person",
+        "name": "Lumina — independent developer"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Lumina — independent developer"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://lumina-browser.top/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://lumina-browser.top/en/docs.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Lumina home"><svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="#0b1428" stroke="#2c4a74" stroke-width="2"/><path d="M20 15.5h6.2v26.8h14.6V48H20z" fill="#f4f8ff"/><circle cx="45.5" cy="20.5" r="5.1" fill="#22d3ee"/></svg><span>Lumina<small>Agent Browser</small></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link nav-hide-m" href="../index.html">Home</a>
+    <a class="nav-link nav-hide-m" href="docs.html">Docs</a>
+    <a class="nav-link nav-hide-m" href="about.html">About</a>
+    <a class="nav-link nav-hide-m" href="privacy.html">Privacy</a>
+    <a class="lang-switch" href="../docs.html?lang=zh" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文">中文</a>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <a class="back" href="../index.html">← Back to home</a>
+    <div class="eyebrow">Documentation · Windows 1.0.0</div>
+    <h1>Lumina Documentation</h1>
+    <p class="lead">Going from download to handing a task to your AI agent usually takes only a few minutes. This guide covers installation and verification, first launch, connecting any AI client, CLI and MCP examples, task scripts and troubleshooting.</p>
+    <div class="meta">Applies to Windows x64 1.0.0 stable · Last updated: 2026-12-31</div>
+
+    <div class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#requirements">System requirements</a></li>
+        <li><a href="#install">Download, verify and extract</a></li>
+        <li><a href="#first-run">First launch and setup wizard</a></li>
+        <li><a href="#connect">Connect any AI agent</a></li>
+        <li><a href="#cli">Common CLI commands</a></li>
+        <li><a href="#mcp">MCP configuration</a></li>
+        <li><a href="#script">Task-script example</a></li>
+        <li><a href="#spaces">Task spaces and safety boundaries</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#privacy">Data and privacy</a></li>
+      </ol>
+    </div>
+
+    <h2 id="requirements">1. System requirements</h2>
+    <ul>
+      <li><strong>Operating system</strong>: Windows 10 / Windows 11 x64. The macOS version is in preparation and not yet available for download; mobile is not supported yet.</li>
+      <li><strong>Browser engine</strong>: Lumina is built on a real Chromium engine, and the Windows release package includes what is needed to run it. You do not need to install Google Chrome, and Chrome is not recommended as a replacement engine.</li>
+      <li><strong>Permissions</strong>: portable, no installation required. Extract to a folder you can write to; administrator rights are not needed.</li>
+      <li><strong>AI client</strong>: any agent that can run terminal commands or connect over standard MCP works. No specific model or client is required.</li>
+    </ul>
+
+    <h2 id="install">2. Download, verify and extract</h2>
+    <ol>
+      <li>Get the <code>Windows x64 1.0.0</code> archive from <a href="../index.html#quickstart">Quickstart</a> or GitHub Releases.</li>
+      <li>Verify the SHA256 against the checksum on the release page:</li>
+    </ol>
+    <pre><code>Get-FileHash .\lumina-browser-v1.0.0-windows-amd64.zip -Algorithm SHA256</code></pre>
+    <ol start="3">
+      <li>Extract it to a folder without spaces, for example <code>%LOCALAPPDATA%\Programs\Lumina</code>.</li>
+      <li>Add that folder to PATH, or add it temporarily in the current PowerShell session:</li>
+    </ol>
+    <pre><code>$env:Path += ";$env:LOCALAPPDATA\Programs\Lumina"
+lumina-browser --help</code></pre>
+    <div class="note">Tip: you can also run the full path to <code>lumina-browser.exe</code> without changing PATH. The rest of this guide writes <code>lumina-browser</code> for brevity.</div>
+
+    <h2 id="first-run">3. First launch and setup wizard</h2>
+    <p>Run a quick environment check, then start the setup wizard:</p>
+    <pre><code># Check version and runtime environment
+lumina-browser doctor
+
+# Launch Lumina and write AI client configuration
+lumina-browser setup
+
+# Confirm the local bridge and extension are connected
+lumina-browser status</code></pre>
+    <p>The built-in <code>lumina-browser setup</code> wizard detects Claude Code, Codex, Cursor, Claude Desktop and VS Code and writes their Skill / MCP configuration automatically. Any other client that supports standard MCP or can execute command-line arguments can be configured manually as shown below.</p>
+    <p>In the browser window that opens, sign in to the websites you want your agent to operate. You only need to sign in once: task spaces created by the agent reuse the same profile and its login state.</p>
+
+    <h2 id="connect">4. Connect any AI agent</h2>
+    <p>Lumina is not tied to a model or a client. Pick whichever entry point your agent supports:</p>
+    <table>
+      <thead><tr><th>Entry</th><th>Suitable clients</th><th>How to connect</th></tr></thead>
+      <tbody>
+        <tr><td>CLI</td><td>Agents that can run terminal commands, such as Claude Code, Codex, Cursor or custom scripts</td><td>Call <code>lumina-browser exec</code> or <code>run</code> directly</td></tr>
+        <tr><td>MCP</td><td>Clients that support Streamable HTTP MCP, such as Cursor and most desktop agents</td><td>Run <code>lumina-browser mcp-url</code> and put the URL in your MCP configuration</td></tr>
+        <tr><td>Task scripts</td><td>Agents or workflows that can write JavaScript</td><td>Use the <code>taskSpace</code> / <code>page</code> page-script API</td></tr>
+      </tbody>
+    </table>
+    <p>Chinese clients such as Trae (TRAE CN), Tongyi Lingma, Qwen Code, Comate, CodeBuddy, CodeGeeX, Qoder and iFlow CLI — and agents powered by Doubao, DeepSeek, Qwen, Kimi, Zhipu GLM, ERNIE Bot, Tencent Yuanbao, iFlytek Spark, MiniMax and other models — connect the same way.</p>
+
+    <h2 id="cli">5. Common CLI commands</h2>
+    <p>Open a task space and a page, then use snapshots to locate elements and act on them:</p>
+    <pre><code># Open a page in the "demo" space
+lumina-browser exec open "https://example.com" --space demo
+
+# Read a semantic snapshot (readable text plus @eN element references)
+lumina-browser exec snapshot --space demo
+
+# Click and type (quote @eN references in PowerShell)
+lumina-browser exec click '@e3' --space demo
+lumina-browser exec type '@e1' "hello" --space demo
+
+# Screenshot and close the space
+lumina-browser exec screenshot demo.png --space demo
+lumina-browser exec close --space demo</code></pre>
+    <p>Common global options: <code>--space</code> selects the task space (default <code>agent</code>), <code>--timeout</code> sets a per-command timeout in seconds, and <code>--json</code> returns full JSON. Other commands include <code>goto</code>, <code>find</code>, <code>wait-for</code>, <code>wait-load</code>, <code>pdf</code>, <code>cookies</code>, <code>storage</code>, <code>console</code>, <code>network</code>, <code>tabs</code> and <code>handoff</code>.</p>
+    <div class="note">PowerShell treats <code>@e3</code> as an array splat, so element references must be quoted as <code>'@e3'</code>; cmd and Git Bash do not need quotes. Put options before <code>--</code>; everything after <code>--</code> is passed as plain text.</div>
+
+    <h2 id="mcp">6. MCP configuration</h2>
+    <p>Run this command to print the local MCP URL. It contains an access token, so do not share it with untrusted people:</p>
+    <pre><code>lumina-browser mcp-url
+# Example output: http://127.0.0.1:42817/mcp?token=your-token</code></pre>
+    <p>Use it in Cursor or another MCP client:</p>
+    <pre><code>{
+  "mcpServers": {
+    "lumina-browser": {
+      "url": "http://127.0.0.1:42817/mcp?token=replace-with-the-token-from-mcp-url"
+    }
+  }
+}</code></pre>
+    <p>MCP exposes 60 tools covering status, opening pages, semantic snapshots, clicks and typing, screenshots and PDF, assertions, network and console logs, traces and more. For complex tasks, prefer one multi-step script. Any client supporting standard Streamable HTTP MCP can use the same URL.</p>
+
+    <h2 id="script">7. Task-script example</h2>
+    <p>Task scripts let an agent complete multi-step work in JavaScript. By default they run in the background inside an isolated task space and never take over the window you are using:</p>
+    <pre><code>const task = await taskSpace("daily-report");
+const page = task.page("p1");
+
+await page.goto("https://example.com");
+await page.click("text=Sign in");
+
+// Snapshots detect CAPTCHAs / login / rate limits automatically
+const snap = await page.snapshot();
+if (snap.risk) {
+  await page.handoff("Manual login or CAPTCHA required");
+}
+
+await page.screenshot({ path: "C:/reports/today.png" });
+await task.close();</code></pre>
+    <p>The CLI script helpers also expose <code>open</code>, <code>snapshot</code>, <code>click</code>, <code>type</code>, <code>waitFor</code>, <code>handoff</code> and more; whatever the script returns is sent back to the agent.</p>
+
+    <h2 id="spaces">8. Task spaces and safety boundaries</h2>
+    <ul>
+      <li><strong>Isolated task spaces</strong>: each task gets a logical space whose tabs are created in the background, without occupying the tabs you are using or stealing window focus. Open spaces are restored after a browser restart.</li>
+      <li><strong>Real input</strong>: keyboard and mouse events are sent through CDP Input with <code>isTrusted=true</code>. No port 9222 debug endpoint and no globals injected into pages.</li>
+      <li><strong>Pause on risk</strong>: CAPTCHAs, login pages, rate-limit pages and high-risk actions such as payments, deletions and sending messages pause the task and preserve the page state until you take over.</li>
+      <li><strong>Credential protection</strong>: credentials are encrypted with Windows DPAPI; read-only policy, domain allowlists and write-directory allowlists are available.</li>
+      <li><strong>Honest boundaries</strong>: no software can guarantee a 100% ban-free experience. Lumina only removes common automation tells, does not spoof fingerprints at the engine level and does not offer multi-account “stealth” isolation. Follow each site's rules and avoid high-frequency bulk operations.</li>
+    </ul>
+
+    <h2 id="troubleshooting">9. Troubleshooting</h2>
+    <h3>lumina-browser is not recognized</h3>
+    <p>Make sure the extracted folder is on PATH and reopen the terminal, or invoke the full path to the executable.</p>
+    <h3>The browser is open but the extension is not connected</h3>
+    <p>Run <code>lumina-browser status</code> to check the connection, then <code>lumina-browser doctor</code> for an environment check. Do not replace the built-in Chromium engine with Google Chrome.</p>
+    <h3>Clicks do nothing or references are not found</h3>
+    <p>Old <code>@eN</code> references expire after navigation or tab switches; take a fresh <code>snapshot</code>. In PowerShell, quote references as <code>'@eN'</code>.</p>
+    <h3>Task times out</h3>
+    <p>Increase <code>--timeout</code> (in seconds) if needed. After a timeout, take a new snapshot to confirm the page state instead of blindly retrying risky actions.</p>
+    <h3>CAPTCHA or login page appears</h3>
+    <p>That is expected: the agent should stop and hand control to you, then resume after you finish. Do not repeatedly auto-click or retry.</p>
+
+    <h2 id="privacy">10. Data and privacy</h2>
+    <p>The browser, task spaces, local bridge and credentials run on your computer, and page content is processed locally. It leaves your machine only if the agent you use sends results to an external model. See the <a href="privacy.html">Privacy Policy</a> for cookies, third-party requests and advertising; questions are welcome via <a href="../index.html#contact">Contact &amp; Feedback</a>.</p>
+  
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="docs.html">Docs</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <div>Lumina is independently designed, developed and maintained by one developer.</div>
+    <div class="small">© 2026 Lumina · Windows 1.0.0 released · macOS in preparation</div>
+  </div>
+</footer>
+</body>
+</html>
