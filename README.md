@@ -29,8 +29,8 @@ const SITE = {
   version: "1.0.0",
   domain: "lumina-browser.top",
   email: "",          // 公开反馈邮箱
-  github: "",         // 公开仓库地址，如 https://github.com/<账号>/lumina-browser
-  download: "",       // 留空时回退为 github + "/releases/latest"
+  github: "https://github.com/jianghg01/lumina-browser-app", // 公开源码与 Releases 仓库
+  download: "https://github.com/jianghg01/lumina-browser-app/releases/download/v1.0.0/lumina-browser-v1.0.0-windows-amd64.zip", // 当前 1.0.0 完整包直链
   adsense: { client: "", inline: "" } // 发布后接入 AdSense 时填，见下文
 };
 ```
@@ -50,7 +50,8 @@ const SITE = {
 
 ## 已部署位置：GitHub Pages
 
-- 仓库：`https://github.com/jianghg01/lumina-browser`（公开，仅存放官网静态文件与 README）。
+- 官网仓库：`https://github.com/jianghg01/lumina-browser`（公开，仅存放官网静态文件与 README）。
+- 源码与 Releases：`https://github.com/jianghg01/lumina-browser-app`。
 - Pages 源：`main` 分支根目录；根目录 `.nojekyll` 关闭 Jekyll；最近一次 Pages 构建已成功。
 - 自定义域名：`lumina-browser.top`（仓库 `CNAME` 文件 + Pages 设置）；HTTPS 证书在 DNS 解析生效后由 GitHub 自动签发，签发后开启 Enforce HTTPS。
 - 仓库 Pages 地址会 301 跳转到自定义域名，因此必须完成下面的 DNS 配置才能访问。
@@ -72,7 +73,7 @@ const SITE = {
 ### 发布前剩余项
 
 1. 反馈邮箱已配置为 `jianghg01@gmail.com`。
-2. `SITE.github`、`SITE.download` 与 1.0.0 安装包：上线版本号按 1.0.0 发布；制作 1.0.0 压缩包、上传 Release 并回填 `SITE.github` / `SITE.download` 后，GitHub 与下载按钮才会指向真实仓库与安装包。
+2. `SITE.github`、`SITE.download` 已指向源码与 Releases 仓库 `https://github.com/jianghg01/lumina-browser-app` 及 `v1.0.0` 完整 zip 直链；网站仓库只存静态页面，不重复托管源码或安装包。
 3. `lumina-browser.top` 的 DNS 记录尚未配置，当前站点构建成功但自定义域名无法访问。
 
 ## 发布后：搜索与广告接入规划
