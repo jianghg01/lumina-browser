@@ -7,6 +7,8 @@
 <meta name="description" content="Lumina is a real Chromium browser AI agents can control via CLI, MCP or task scripts — real login state, real input, isolated task spaces, any AI client. Free on Windows.">
 <meta name="keywords" content="Lumina,AI browser,agent browser,AI agent browser,CLI browser,MCP browser,browser automation,Windows automation,real Chromium,low ban risk,Claude Code,Codex,Cursor,Gemini CLI,Windsurf,Cline,Roo Code,OpenClaw,Doubao,DeepSeek,Qwen,Kimi,Zhipu GLM,ERNIE Bot,Tencent Yuanbao,iFlytek Spark,MiniMax,Tongyi Lingma,Qwen Code,Trae,TRAE CN,Comate,CodeBuddy,CodeGeeX,Qoder,iFlow CLI">
 <meta name="theme-color" content="#060a16">
+<meta name="google-site-verification" content="bX3N1P5X8iW5-emvmjZu2vbwWfC81bj0sj9mrypUjwM" />
+<meta name="yandex-verification" content="fa65de295613c4ae" />
 <meta property="og:title" content="Lumina — A Real Chromium Browser for AI Agents">
 <meta property="og:description" content="Real login state, real input, isolated task spaces and pause-on-risk handback to you. Windows x64, local-first; works with any AI client that can run commands or connect over MCP.">
 <meta property="og:type" content="website">
@@ -568,6 +570,21 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:700;margin-bottom:16px}
 .contact-card p{margin:0 0 20px;font-size:13.5px;color:var(--muted);line-height:1.75;flex:1}
 .contact-card .btn{align-self:flex-start}
 .contact-note{text-align:center;color:var(--dim);font-size:12.5px;margin:20px auto 0;max-width:680px;line-height:1.7}
+/* ===== 赞助支持 ===== */
+.sponsor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:920px;margin:0 auto}
+.sponsor-card{position:relative;display:flex;flex-direction:column;padding:28px 28px 26px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,rgba(17,27,50,.72),rgba(10,17,34,.62));transition:transform .25s,border-color .25s,box-shadow .25s}
+.sponsor-card:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.32);box-shadow:0 24px 44px -26px rgba(34,211,238,.32)}
+.sponsor-card h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.sponsor-card p{margin:0 0 20px;font-size:13.5px;color:var(--muted);line-height:1.75;flex:1}
+.sponsor-card .btn{align-self:flex-start}
+.sponsor-modal{width:min(340px,calc(100vw - 32px));max-height:90vh;border:1px solid rgba(34,211,238,.32);border-radius:22px;padding:22px 22px 18px;background:linear-gradient(180deg,#111d36,#0a1327);color:#e8f0fb;box-shadow:0 30px 80px rgba(0,0,0,.55);text-align:center}
+.sponsor-modal::backdrop{background:rgba(3,7,18,.72);backdrop-filter:blur(4px)}
+.sponsor-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sponsor-modal-head h3{font-size:18px;font-weight:600;margin:0}
+.sponsor-modal-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(148,163,184,.1);color:#cbd5e1;font-size:20px;line-height:1;cursor:pointer}
+.sponsor-modal-close:hover{border-color:rgba(34,211,238,.4);color:#fff}
+.sponsor-modal img{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain;border-radius:12px;background:#fff}
+.sponsor-modal p{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
 
 /* ===== FAQ ===== */
 .faq-list{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
@@ -672,6 +689,7 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:700;margin-bottom:16px}
   .pricing-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
   .price-desc{min-height:0}
   .contact-grid{grid-template-columns:1fr;max-width:520px}
+  .sponsor-grid{grid-template-columns:1fr;max-width:520px}
   .footer-grid{grid-template-columns:1fr 1fr}
   .section{padding:82px 0}
 }
@@ -1261,6 +1279,44 @@ lumina-browser run quickstart.mjs</pre>
     </div>
   </section>
 
+  <!-- ===== Support ===== -->
+  <section class="section" id="sponsor">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i></i>Support</span>
+        <h2>Lumina is free — sponsorship is optional</h2>
+        <p class="section-lead">If Lumina helps you, you can support ongoing maintenance through Afdian or WeChat Reward. Sponsorship does not unlock features or affect any functionality.</p>
+      </div>
+      <div class="sponsor-grid">
+        <div class="sponsor-card reveal">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg>
+          </div>
+          <h3>Afdian</h3>
+          <p>Support maintenance and future releases with a contribution through Afdian.</p>
+          <a class="btn btn-primary" href="https://afdian.com/a/jianghg01" target="_blank" rel="noopener noreferrer">Support on Afdian</a>
+        </div>
+        <div class="sponsor-card reveal">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 20h2M20 14h-1"/></svg>
+          </div>
+          <h3>WeChat Reward</h3>
+          <p>Scan the QR code with WeChat to send a voluntary tip. It never affects any features.</p>
+          <a class="btn btn-primary" href="../assets/wechat-reward.png" target="_blank" rel="noopener" data-open-wechat>Show WeChat QR code</a>
+        </div>
+      </div>
+      <p class="contact-note reveal">Sponsorship is completely voluntary and every feature remains free. Both channels go directly to the independent developer.</p>
+    </div>
+  </section>
+
+  <dialog class="sponsor-modal" id="wechatModal" aria-labelledby="wechatModalTitle">
+    <div class="sponsor-modal-head">
+      <h3 id="wechatModalTitle">WeChat Reward</h3>
+      <button type="button" class="sponsor-modal-close" data-close-wechat aria-label="Close">×</button>
+    </div>
+    <img src="../assets/wechat-reward.png" alt="WeChat Reward QR code" width="1118" height="1524" loading="lazy">
+    <p>Scan with WeChat. Thank you for your support — sponsorship is voluntary and does not affect any features.</p>
+  </dialog>
   <!-- ===== Changelog ===== -->
   <section class="section alt" id="changelog">
     <div class="container">
@@ -1381,6 +1437,7 @@ lumina-browser run quickstart.mjs</pre>
       <div class="footer-col">
         <h4>Contact</h4>
         <a href="#contact">Contact & Feedback</a>
+        <a href="#sponsor">Sponsor</a>
         <a href="#" data-link="github">GitHub Issues</a>
         <a href="#" data-link="email">Email</a>
         <a href="#" data-toast="The official domain is lumina-browser.top.">lumina-browser.top</a>
@@ -1697,9 +1754,28 @@ const SITE = {
     });
   }
 
+  /* WeChat Reward QR modal */
+  function initSponsor() {
+    var modal = document.getElementById("wechatModal");
+    if (!modal) return;
+    document.querySelectorAll("[data-open-wechat]").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        if (typeof modal.showModal !== "function") return;
+        e.preventDefault();
+        modal.showModal();
+      });
+    });
+    modal.querySelectorAll("[data-close-wechat]").forEach(function (btn) {
+      btn.addEventListener("click", function () { modal.close(); });
+    });
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) modal.close();
+    });
+  }
   document.addEventListener("DOMContentLoaded", function () {
     initYear();
     initLangSwitch();
+    initSponsor();
     resolveLinks();
     initConsent();
     initHeader();

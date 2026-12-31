@@ -126,7 +126,7 @@ google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
 **备选与补充收入**
 
 - EthicalAds / Carbon Ads：面向开发者受众、隐私友好、无需 Cookie 同意弹窗，适合工具类站点早期；需流量达到其门槛后申请。
-- GitHub Sponsors / 爱发电 / 微信赞赏：作为个人开发者项目赞助入口，放在页脚或关于页，不占用广告位；不放收款二维码到首页核心区。
+- 爱发电 / 微信赞赏：首页 `#sponsor` 区块提供爱发电主页（`https://afdian.com/a/jianghg01`）与微信赞赏码弹窗（`assets/wechat-reward.png`），各子页页脚有赞助入口；赞助完全自愿，不影响任何功能，不占用广告位。
 - 国内广告联盟（百度联盟、360 联盟等）：通常要求 ICP 备案与一定流量，且国内对弹窗/诱导点击管控严，建议有备案与规模后再评估，不与 AdSense 同页混放。
 
 ### 3. 广告位与内容边界
@@ -146,6 +146,7 @@ google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
 - 定价：单卡片「Lumina 1.0.0 · Windows 正式版」，完全免费，个人开发者独立设计、开发与维护，不设付费版本
 - 常见问题（9 条折叠手风琴，与 FAQPage JSON-LD 一致）
 - 留言与反馈：GitHub Issues（公开留言）+ 邮件联系（私密反馈），附带反馈信息建议
+- 赞助支持：爱发电（`https://afdian.com/a/jianghg01`）+ 微信赞赏码弹窗；完全自愿，不影响任何功能
 - 更新日志时间线（v0.0.4 2026-01-12 → v1.0.0 2026-12-31，macOS 版准备中）
 - 底部 CTA 与页脚（含个人开发者身份说明，及使用文档 / 关于 / 隐私政策链接）
 
